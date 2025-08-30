@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      background: #e53935;
+      color: white;
+      padding: 10px 15px;
+    }
+
+    .menu-btn {
+      font-size: 22px;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    .navbar h1 {
+      font-size: 18px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #1e293b;
+      color: white;
+      padding-top: 20px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      padding: 0 20px;
+      font-size: 18px;
+    }
+
+    .sidebar p {
+      padding: 0 20px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sidebar ul li:hover {
+      background: #334155;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      z-index: 500;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    .card-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+    <h1>Welcome, Sujit Kumar Tiwari</h1>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Sujit Kumar Tiwari</h2>
+    <p>Last Login: 30-08-2025</p>
+    <ul>
+      <li>⭐ My Favorites</li>
+      <li>📝 Feedback</li>
+      <li>📊 Consent Dashboard</li>
+      <li>🔒 Privacy Notice</li>
+      <li>🧹 Clear Cache</li>
+      <li>⬆ Version Upgrade</li>
+      <li>🎨 Change Theme</li>
+      <li>📐 Change Template</li>
+      <li>🌐 Change Language</li>
+      <li>🔑 Change Password</li>
+      <li>⏻ Logout</li>
+    </ul>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <p>Reports</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💳</div>
+        <p>Self Service</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <p>Digital Campus</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <p>Category</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("overlay").style.display =
+        document.getElementById("sidebar").classList.contains("active") ? "block" : "none";
+    }
+  </script>
+
+</body>
+</html>
+
+
